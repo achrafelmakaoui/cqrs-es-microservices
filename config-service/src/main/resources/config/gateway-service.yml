@@ -1,0 +1,29 @@
+spring:
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origin-patterns: "*"
+            allowed-methods: "*"
+            allowed-headers: "*"
+      routes:
+        - id: auth
+          uri: lb://AUTH-SERVICE
+          predicates: [ "Path=/auth/**" ]
+        - id: customers
+          uri: lb://CUSTOMER-SERVICE
+          predicates: [ "Path=/customer-service/**" ]
+          filters: [ "StripPrefix=1" ]
+        - id: inventory
+          uri: lb://INVENTORY-SERVICE
+          predicates: [ "Path=/inventory-service/**" ]
+          filters: [ "StripPrefix=1" ]
+        - id: orders
+          uri: lb://ORDER-SERVICE
+          predicates: [ "Path=/order-service/**" ]
+          filters: [ "StripPrefix=1" ]
+        - id: analytics
+          uri: lb://ANALYTICS-SERVICE
+          predicates: [ "Path=/analytics-service/**" ]
+          filters: [ "StripPrefix=1" ]
